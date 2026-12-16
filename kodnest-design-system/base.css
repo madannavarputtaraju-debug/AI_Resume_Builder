@@ -1,0 +1,59 @@
+/**
+ * KodNest Premium Build System
+ * Base Styles — Reset and typography defaults
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap');
+
+/* Minimal reset for consistency */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  font-family: var(--kn-font-sans);
+  font-size: var(--kn-body-size-lg);
+  line-height: var(--kn-line-height-body);
+  color: var(--kn-text);
+  background-color: var(--kn-bg);
+}
+
+/* Serif headings */
+h1, h2, h3, .kn-heading {
+  font-family: var(--kn-font-serif);
+  font-weight: 400;
+  line-height: var(--kn-line-height-tight);
+  letter-spacing: var(--kn-letter-spacing-tight);
+  margin: 0 0 var(--kn-space-2) 0;
+}
+
+h1, .kn-heading-1 { font-size: var(--kn-heading-size-1); }
+h2, .kn-heading-2 { font-size: var(--kn-heading-size-2); }
+h3, .kn-heading-3 { font-size: var(--kn-heading-size-3); }
+
+p {
+  margin: 0 0 var(--kn-space-2) 0;
+  max-width: var(--kn-text-max-width);
+}
+
+p:last-child {
+  margin-bottom: 0;
+}
+
+.kn-text-muted {
+  color: var(--kn-text-muted);
+}
+
+.kn-caption {
+  font-size: var(--kn-caption-size);
+  color: var(--kn-text-muted);
+}

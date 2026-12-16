@@ -1,0 +1,270 @@
+@import '../kodnest-design-system/index.css';
+
+/* App-specific overrides */
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--kn-bg);
+  color: var(--kn-text);
+  font-family: var(--kn-font-sans);
+}
+
+/* Split Layout */
+.kn-layout-split {
+  display: flex;
+  flex: 1;
+  height: calc(100vh - var(--kn-topbar-height));
+  overflow: hidden;
+}
+
+.kn-main--split-left {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0;
+  display: flex;
+}
+
+.kn-panel--split-right {
+  width: 350px;
+  border-left: var(--kn-border-width) solid var(--kn-border);
+  background: var(--kn-bg-subtle, #f9f9f9);
+  display: flex;
+  flex-direction: column;
+}
+
+/* Step Rail */
+.kn-step-rail {
+  width: 60px;
+  border-right: var(--kn-border-width) solid var(--kn-border);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--kn-space-4) 0;
+  gap: var(--kn-space-3);
+  background: var(--kn-bg);
+  flex-shrink: 0;
+}
+
+.kn-step-item {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--kn-caption-size);
+  font-weight: 600;
+  color: var(--kn-text-muted);
+  border: var(--kn-border-width) solid var(--kn-border);
+  cursor: pointer;
+  transition: all var(--kn-transition);
+}
+
+.kn-step-item:hover:not(.locked) {
+  border-color: var(--kn-accent);
+  color: var(--kn-accent);
+}
+
+.kn-step-item.active {
+  background: var(--kn-accent);
+  color: #fff;
+  border-color: var(--kn-accent);
+}
+
+.kn-step-item.completed:not(.active) {
+  background: var(--kn-success-bg, #e6f4ea);
+  color: var(--kn-success);
+  border-color: var(--kn-success);
+}
+
+.kn-step-item.locked {
+  cursor: not-allowed;
+  opacity: 0.5;
+  background: var(--kn-bg-subtle);
+}
+
+/* Content Wrapper */
+.kn-content-wrapper {
+  flex: 1;
+  padding: var(--kn-space-5);
+  overflow-y: auto;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+/* Build Panel Internals */
+.kn-panel-header {
+  padding: var(--kn-space-3) var(--kn-space-4);
+  border-bottom: var(--kn-border-width) solid var(--kn-border);
+  background: var(--kn-bg);
+}
+
+.kn-panel-header h3 {
+  margin: 0;
+  font-size: var(--kn-body-size);
+  font-weight: 600;
+  color: var(--kn-text);
+}
+
+.kn-panel-content {
+  padding: var(--kn-space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--kn-space-4);
+  flex: 1;
+  overflow-y: auto;
+}
+
+.kn-label {
+  display: block;
+  font-size: var(--kn-caption-size);
+  font-weight: 500;
+  color: var(--kn-text-muted);
+  margin-bottom: var(--kn-space-2);
+}
+
+.kn-textarea-wrapper {
+  position: relative;
+}
+
+.kn-textarea {
+  width: 100%;
+  min-height: 200px;
+  padding: var(--kn-space-3);
+  font-family: monospace;
+  font-size: 13px;
+  line-height: 1.5;
+  resize: none;
+  border: var(--kn-border-width) solid var(--kn-border);
+  border-radius: var(--kn-radius);
+}
+
+.kn-btn-icon-copy {
+  position: absolute;
+  top: var(--kn-space-2);
+  right: var(--kn-space-2);
+  background: var(--kn-bg);
+  border: 1px solid var(--kn-border);
+  border-radius: 4px;
+  padding: 4px;
+  cursor: pointer;
+  color: var(--kn-text-muted);
+}
+
+.kn-btn-icon-copy:hover {
+  color: var(--kn-text);
+  background: var(--kn-bg-subtle);
+}
+
+.kn-actions-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kn-space-3);
+  margin-top: auto;
+}
+
+.kn-btn--block {
+  display: flex;
+  width: 100%;
+  justify-content: center;
+}
+
+.kn-status-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--kn-space-2);
+}
+
+.kn-status-actions .kn-btn:last-child {
+  grid-column: 1 / -1;
+}
+
+.kn-btn--success {
+  background-color: var(--kn-success);
+  color: white;
+  border-color: var(--kn-success);
+}
+
+.kn-btn--danger {
+  background-color: var(--kn-error, #d32f2f);
+  color: white;
+  border-color: var(--kn-error, #d32f2f);
+}
+
+/* Page Content Styles */
+.kn-hero {
+  margin-bottom: var(--kn-space-5);
+}
+
+.kn-hero h1 {
+  font-size: var(--kn-heading-size-1);
+  margin-bottom: var(--kn-space-2);
+}
+
+
+/* Print Styles for Resume Export */
+@media print {
+  @page {
+    margin: 0;
+    size: auto;
+  }
+
+  body {
+    background: white;
+    color: black;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* Hide UI elements */
+  .kn-topbar,
+  .kn-builder-form,
+  .kn-preview-toolbar,
+  .kn-validation-warning,
+  .no-print,
+  button,
+  a.kn-link-back {
+    /* Assuming there might be a back link */
+    display: none !important;
+  }
+
+  /* Reset layout for print */
+  .kn-page-content {
+    padding: 0 !important;
+    margin: 0 !important;
+    height: auto !important;
+    min-height: 0 !important;
+    display: block !important;
+    background: white !important;
+  }
+
+  .resume-sheet {
+    margin: 0 !important;
+    padding: 20mm !important;
+    /* Keep internal padding */
+    box-shadow: none !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-height: 0 !important;
+    border: none !important;
+  }
+
+  /* Ensure page breaks are handled nicely */
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    page-break-after: avoid;
+  }
+
+  p,
+  li {
+    page-break-inside: avoid;
+  }
+
+  .resume-section {
+    page-break-inside: avoid;
+  }
+}
